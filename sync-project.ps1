@@ -26,6 +26,10 @@ if (!$remote) {
     git remote add origin ($repoUrl + ".git")
 }
 
+# Ensure the branch is named 'main'
+Write-Host "Ensuring branch is named 'main'..."
+git branch -M main
+
 # Stage all changes
 Write-Host "Staging changes..."
 git add .
