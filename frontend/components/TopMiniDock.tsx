@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Home as HomeIcon, LayoutGrid, Inbox, Newspaper, CalendarClock, BellRing, AlertCircle, FileText, ClipboardCheck, Mail, MessageSquareQuote, ExternalLink, ArrowRight, Github } from 'lucide-react';
+import { Home as HomeIcon, LayoutGrid, Inbox, Newspaper, CalendarClock, BellRing, AlertCircle, FileText, ClipboardCheck, Mail, MessageSquareQuote, ExternalLink, ArrowRight } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { Popover, PopoverTrigger, PopoverContent } from './ui/popover';
 import { Tabs, TabsList, TabsTrigger } from './ui/tabs';
@@ -50,7 +50,6 @@ const TopMiniDock: React.FC<TopMiniDockProps> = ({ theme, setTheme }) => {
 
   const filters = [
     { id: 'dashboard', label: 'Home', icon: HomeIcon, isNav: true, path: '/' },
-    { id: 'all', label: 'All', icon: LayoutGrid },
     { id: 'unread', label: 'Unread', icon: Inbox, badge: unreadCount, isTrigger: true },
     { id: 'news', label: 'News', icon: Newspaper, badge: 5, isTrigger: true },
   ];
@@ -244,15 +243,6 @@ const TopMiniDock: React.FC<TopMiniDockProps> = ({ theme, setTheme }) => {
 
         <div className="flex items-center gap-2 pl-1 relative z-10">
           <ThemeSwitcher value={theme} onValueChange={setTheme} />
-          <a
-            href="https://github.com/eshwar2005/LegalFinanceApp"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2 text-muted hover:text-primary transition-colors hover:bg-surface-hover rounded-lg"
-            title="Project Repository"
-          >
-            <Github size={16} />
-          </a>
           <button className="p-2 text-muted hover:text-emerald-500 transition-colors">
             <BellRing size={16} />
           </button>
